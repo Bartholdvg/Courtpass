@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { Playfair_Display, DM_Sans } from "next/font/google"
 import "./globals.css"
 import Navigation from "@/components/Navigation"
+import SiteGate from "@/components/SiteGate"
 import { LanguageProvider } from "@/lib/i18n"
 
 const playfair = Playfair_Display({
@@ -39,8 +40,10 @@ export default function RootLayout({
     <html lang="nl" className={`${playfair.variable} ${dmSans.variable}`}>
       <body className="bg-dark text-text font-dm-sans font-normal leading-relaxed overflow-x-hidden">
         <LanguageProvider>
-          <Navigation />
-          {children}
+          <SiteGate>
+            <Navigation />
+            {children}
+          </SiteGate>
         </LanguageProvider>
       </body>
     </html>
