@@ -1,4 +1,4 @@
-import { supabase } from "@/lib/supabase"
+import { supabase, isPlatformAdminFromUser } from "@/lib/supabase"
 import { sendBookingConfirmationEmail, sendClubLeadNotificationEmail } from "@/lib/email"
 import {
   calculatePrice,
@@ -828,6 +828,12 @@ export async function updateMyProfileDetails(details: Partial<ProfileDetails>): 
   if (error) throw error
 }
 
+/** isPlatformAdmin is true from either source: the profiles.is_platform_admin
+ * DB column (the original mechanism, still used elsewhere), OR the Auth
+ * user's app_metadata.is_platform_admin (server-set, tamper-proof — see
+ * isPlatformAdminFromUser in lib/supabase.ts). Either one grants full
+ * /club-admin access; club owners without either still get in via
+ * fetchManagedClubs, just scoped to their own club. */
 export async function fetchMyProfile(): Promise<Profile | null> {
   const {
     data: { user },
@@ -835,7 +841,7 @@ export async function fetchMyProfile(): Promise<Profile | null> {
   if (!user) return null
   const { data, error } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle()
   if (error) throw error
-  return data ? { id: data.id, isPlatformAdmin: data.is_platform_admin } : null
+  return data ? { id: data.id, isPlatformAdmin: data.is_platform_admin || isPlatformAdminFromUser(user) } : null
 }
 
 /** Clubs this user is allowed to manage: all of them for a platform admin,

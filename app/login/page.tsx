@@ -6,6 +6,7 @@ import { motion } from "framer-motion"
 import {
   getCurrentUser,
   getRecoveryParamsFromLocation,
+  isPlatformAdminFromUser,
   loadStoredUser,
   requestPasswordReset,
   signIn,
@@ -43,7 +44,11 @@ function LoginForm() {
   const [microsoftLoading, setMicrosoftLoading] = useState(false)
   const router = useRouter()
 
-  function goToRedirectOrDashboard() {
+  function goToRedirectOrDashboard(user?: { app_metadata?: Record<string, any> } | null) {
+    if (isPlatformAdminFromUser(user)) {
+      router.push("/club-admin")
+      return
+    }
     const redirect = searchParams?.get("redirect")
     if (redirect) {
       const extraParams = new URLSearchParams(searchParams?.toString())
@@ -95,7 +100,7 @@ function LoginForm() {
             credits: existing?.credits ?? 8,
             plan: existing?.plan ?? "Pro",
           })
-          goToRedirectOrDashboard()
+          goToRedirectOrDashboard(user)
           return
         } catch (err: any) {
           setError(err.message || "Inloggen is mislukt.")
@@ -186,7 +191,7 @@ function LoginForm() {
         plan: "Pro",
       })
 
-      goToRedirectOrDashboard()
+      goToRedirectOrDashboard(user)
     } catch (err: any) {
       setError(err.message || "Er ging iets mis")
     } finally {

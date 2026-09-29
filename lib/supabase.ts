@@ -199,3 +199,13 @@ export const getCurrentUser = async () => {
   } = await supabase.auth.getUser()
   return user
 }
+
+/** Platform-admin check based on the Auth user's app_metadata — never
+ * user_metadata, which the user can freely rewrite themselves via
+ * supabase.auth.updateUser({ data: ... }). app_metadata can only be set
+ * server-side (Supabase Dashboard or the Admin API with the service role
+ * key), so it's safe to trust for gating /club-admin and the post-login
+ * redirect. */
+export const isPlatformAdminFromUser = (
+  user: { app_metadata?: Record<string, any> } | null | undefined,
+): boolean => user?.app_metadata?.is_platform_admin === true
