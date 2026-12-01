@@ -154,36 +154,38 @@ export default function Home() {
                   <rect width="800" height="450" fill="#0D1A0F" />
                   <rect width="800" height="450" fill="url(#courtGlow)" />
 
-                  {/* Playing surface */}
-                  <rect x="100" y="60" width="600" height="330" rx="6" fill="#132015" />
+                  {/* Echte baanverhoudingen (78 x 36 ft): 640 x 296 */}
+                  <rect x="80" y="77" width="640" height="296" rx="4" fill="#132015" />
 
-                  {/* Doubles sidelines */}
-                  <rect x="100" y="60" width="600" height="330" rx="6" fill="none" stroke="#BFEF45" strokeWidth="3" opacity="0.85" />
+                  <g stroke="#BFEF45" strokeWidth="2.5" strokeLinecap="square" fill="none" opacity="0.85">
+                    {/* Dubbel: buitenste zijlijnen en achterlijnen */}
+                    <rect x="80" y="77" width="640" height="296" />
 
-                  {/* Singles sidelines */}
-                  <rect x="100" y="100" width="600" height="250" fill="none" stroke="#BFEF45" strokeWidth="2" opacity="0.45" />
+                    {/* Enkel: binnenste zijlijnen */}
+                    <line x1="80" y1="114" x2="720" y2="114" />
+                    <line x1="80" y1="336" x2="720" y2="336" />
 
-                  {/* Service lines */}
-                  <line x1="280" y1="100" x2="280" y2="350" stroke="#BFEF45" strokeWidth="2" opacity="0.45" />
-                  <line x1="520" y1="100" x2="520" y2="350" stroke="#BFEF45" strokeWidth="2" opacity="0.45" />
+                    {/* Servicelijnen */}
+                    <line x1="228" y1="114" x2="228" y2="336" />
+                    <line x1="572" y1="114" x2="572" y2="336" />
 
-                  {/* Center service line */}
-                  <line x1="280" y1="225" x2="378" y2="225" stroke="#BFEF45" strokeWidth="2" opacity="0.45" />
-                  <line x1="422" y1="225" x2="520" y2="225" stroke="#BFEF45" strokeWidth="2" opacity="0.45" />
+                    {/* Middenservicelijn (tot aan het net) */}
+                    <line x1="228" y1="225" x2="572" y2="225" />
 
-                  {/* Center marks on baselines */}
-                  <line x1="100" y1="216" x2="112" y2="216" stroke="#BFEF45" strokeWidth="2" opacity="0.45" />
-                  <line x1="100" y1="234" x2="112" y2="234" stroke="#BFEF45" strokeWidth="2" opacity="0.45" />
-                  <line x1="688" y1="216" x2="700" y2="216" stroke="#BFEF45" strokeWidth="2" opacity="0.45" />
-                  <line x1="688" y1="234" x2="700" y2="234" stroke="#BFEF45" strokeWidth="2" opacity="0.45" />
+                    {/* Middenmarkering op elke achterlijn: een streepje */}
+                    <line x1="80" y1="225" x2="94" y2="225" />
+                    <line x1="706" y1="225" x2="720" y2="225" />
+                  </g>
 
-                  {/* Net */}
-                  <line x1="400" y1="45" x2="400" y2="405" stroke="#BFEF45" strokeWidth="5" opacity="0.9" />
-                  <line x1="400" y1="45" x2="400" y2="405" stroke="#0D1A0F" strokeWidth="5" strokeDasharray="1.5 7" opacity="0.6" />
+                  {/* Net met palen buiten de dubbele zijlijnen */}
+                  <line x1="400" y1="53" x2="400" y2="397" stroke="#E8F0E9" strokeWidth="4" opacity="0.9" />
+                  <line x1="400" y1="53" x2="400" y2="397" stroke="#0D1A0F" strokeWidth="4" strokeDasharray="1.5 6" opacity="0.55" />
+                  <circle cx="400" cy="53" r="4.5" fill="#E8F0E9" />
+                  <circle cx="400" cy="397" r="4.5" fill="#E8F0E9" />
 
                   {/* Ball accent */}
-                  <circle cx="560" cy="150" r="10" fill="#BFEF45" opacity="0.9" />
-                  <path d="M552 143 Q560 150 552 157 M568 143 Q560 150 568 157" stroke="#0D1A0F" strokeWidth="1.5" fill="none" opacity="0.7" />
+                  <circle cx="500" cy="170" r="10" fill="#BFEF45" opacity="0.9" />
+                  <path d="M492 163 Q500 170 492 177 M508 163 Q500 170 508 177" stroke="#0D1A0F" strokeWidth="1.5" fill="none" opacity="0.7" />
                 </svg>
                 <div className="p-6">
                   <div className="flex items-center justify-between gap-3 mb-3">
